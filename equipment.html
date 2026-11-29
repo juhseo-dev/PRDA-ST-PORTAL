@@ -39,7 +39,7 @@ nav a{
  margin:auto;
  padding:25px 16px 50px;
 }
-.title{text-align:center;margin-bottom:25px}
+.title{text-align:left;margin-bottom:22px}
 .title h1{color:#064a76;font-size:28px}
 .title p{color:#667682;line-height:1.6}
 .search{
@@ -239,18 +239,18 @@ footer{
 
 <section class="title">
  <h1>⚙️ 정압설비 DB</h1>
- <p>제조사별 정압기 본체 · PILOT · SSV 및 부속장치의 기술정보를 통합 관리합니다.</p>
+ <p>제조사·모델별 정압설비 기술정보를 조회합니다.</p>
 </section>
 
 <form class="search" id="searchForm">
  <input id="searchInput" type="search"
- placeholder="제조사 또는 모델명을 검색하세요"
+ placeholder="제조사·모델 검색"
  aria-label="정압설비 검색">
  <button type="submit">검색</button>
 </form>
 
 <div id="searchInfo" class="search-info" aria-live="polite">
- 제조사를 선택하거나 검색하세요.
+ 제조사를 선택하거나 모델을 검색하세요.
 </div>
 
 <h2 class="section-title">제조사 선택</h2>
@@ -269,7 +269,7 @@ footer{
 <section class="database" id="database">
  <h2 id="dbTitle">제조사별 모델 DB</h2>
  <p class="db-note" id="dbNote">
-  제조사를 선택하면 모델 목록이 표시됩니다.
+  제조사를 선택하면 등록 모델이 표시됩니다.
  </p>
  <div class="model-list" id="modelList"></div>
 
@@ -290,22 +290,22 @@ footer{
  <div class="category">
   <div class="icon">⚙️</div>
   <h2>정압기 본체</h2>
-  <p>제조사별 Main Regulator 모델과 적용정보</p>
+  <p>정압기 본체 모델 · 적용정보</p>
  </div>
  <div class="category">
   <div class="icon">🎛️</div>
   <h2>PILOT</h2>
-  <p>PILOT 모델 · 설정범위 · 적용 정압기 정보</p>
+  <p>PILOT 모델 · 설정범위 · 적용 본체</p>
  </div>
  <div class="category">
   <div class="icon">🛑</div>
   <h2>SSV / 부속장치</h2>
-  <p>SSV · 안전장치 · 주요 부속품 정보</p>
+  <p>SSV · 안전장치 · 부속품</p>
  </div>
 </section>
 
 <section class="flow">
- <strong>PRDA S&amp;T 정압설비 DB 구조</strong>
+ <strong>조회 순서</strong>
  <p>
  제조사 → 모델 → 상세정보 → PILOT →
  SSV → 매뉴얼 → 정비사례 → AI 진단분석
@@ -428,7 +428,7 @@ function showModels(maker,models){
 
  if(models.length===0){
   dbNote.textContent=
-   "등록된 모델이 없습니다. 자료 확인 후 추가 예정입니다.";
+   "등록된 모델이 없습니다.";
  }else{
   dbNote.textContent=
    "등록 모델 "+models.length+
@@ -462,7 +462,7 @@ function resetSearch(){
 
  info.textContent="제조사를 선택하거나 검색하세요.";
  dbTitle.textContent="제조사별 모델 DB";
- dbNote.textContent="제조사를 선택하면 모델 목록이 표시됩니다.";
+ dbNote.textContent="제조사를 선택하면 등록 모델이 표시됩니다.";
  modelList.replaceChildren();
  hideDetail();
 }
@@ -550,7 +550,7 @@ makers.forEach(function(button){
    item.hidden=false;
   });
 
-  info.textContent=maker+" 선택 완료";
+  info.textContent="선택: "+maker;
   showModels(maker,database[maker]);
  });
 });

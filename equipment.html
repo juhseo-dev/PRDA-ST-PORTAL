@@ -277,9 +277,7 @@ footer{
   <h3 id="detailName"></h3>
   <div class="info-grid" id="detailGrid"></div>
   <div class="notice">
-   등록된 모델명은 기초자료입니다.
-   운전압력, 설정범위, 적용 PILOT, SSV 및 부품은
-   제작사 공식자료와 실제 설비를 확인한 뒤 확정해야 합니다.
+   모델 목록은 기초정보입니다. 운전압력·설정범위·구성은 명판과 제작사 최신 자료로 확인하세요.
   </div>
  </article>
 </section>
@@ -307,8 +305,7 @@ footer{
 <section class="flow">
  <strong>조회 순서</strong>
  <p>
- 제조사 → 모델 → 상세정보 → PILOT →
- SSV → 매뉴얼 → 정비사례 → AI 진단분석
+ 제조사 → 모델 → 사양 → PILOT·SSV → 매뉴얼·정비사례 → AI 진단
  </p>
 </section>
 
@@ -384,7 +381,7 @@ function addInfo(label,value){
  const text=document.createElement("p");
  text.textContent=value;
 
- if(value.includes("등록 예정")||
+ if(value.includes("자료 미등록")||
     value.includes("확인 예정")){
   text.className="pending";
  }
@@ -400,12 +397,12 @@ function openDetail(maker,item){
  addInfo("제조사",maker);
  addInfo("모델명",item.name);
  addInfo("설비 분류",item.type);
- addInfo("기술사양","제작사 자료 확인 예정");
- addInfo("적용 PILOT","모델별 확인 예정");
- addInfo("SSV / 부속장치","적용 구성 확인 예정");
+ addInfo("기술사양","자료 미등록");
+ addInfo("적용 PILOT","적용 모델 확인 중");
+ addInfo("SSV·부속장치","구성 확인 중");
  addInfo("공식 매뉴얼","등록 예정");
- addInfo("정비사례","연결 예정");
- addInfo("AI 진단분석","연결 예정");
+ addInfo("정비사례","연결 없음");
+ addInfo("AI 진단","연결 예정");
 
  detail.hidden=false;
  detail.scrollIntoView({
@@ -431,8 +428,7 @@ function showModels(maker,models){
    "등록된 모델이 없습니다.";
  }else{
   dbNote.textContent=
-   "등록 모델 "+models.length+
-   "건 · 모델을 누르면 상세정보가 표시됩니다.";
+   "등록 모델 "+models.length+"개 · 선택 시 상세정보 표시";
 
   models.forEach(function(item){
    const button=document.createElement("button");
@@ -494,8 +490,7 @@ function searchEquipment(){
  });
 
  info.textContent=
-  "검색 결과: 제조사 "+makerCount+
-  "건 · 모델 일치 "+modelCount+"건";
+  "검색 결과: 제조사 "+makerCount+"곳 · 모델 "+modelCount+"개";
 
  const visibleMakers=makers.filter(function(button){
   return !button.hidden;
@@ -523,7 +518,7 @@ function searchEquipment(){
 
   dbNote.textContent=visibleMakers.length
    ?"제조사를 선택하세요."
-   :"일치하는 제조사 또는 모델이 없습니다.";
+   :"검색 결과가 없습니다.";
 
   modelList.replaceChildren();
   hideDetail();

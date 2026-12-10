@@ -320,7 +320,7 @@ footer{
 </footer>
 
 <script>
-const database={
+let database={
  "FISHER":[
   {name:"EZR",type:"정압기 본체"},
   {name:"1098-EGR",type:"정압기 본체"},
@@ -352,6 +352,25 @@ const database={
  "VALVITALIA":[],
  "기타":[]
 };
+
+fetch(new URL("equipment-data.json",document.baseURI).href,{cache:"no-store"})
+ .then(function(response){
+  if(!response.ok)throw new Error("equipment catalog HTTP "+response.status);
+  return response.json();
+ })
+ .then(function(payload){
+  if(!payload||payload.schemaVersion!==1||!Array.isArray(payload.records))throw new Error("invalid equipment catalog");
+  const liveDatabase={};
+  Object.keys(database).forEach(function(maker){liveDatabase[maker]=[];});
+  payload.records.forEach(function(item){
+   if(!item||!item.manufacturer||!item.model||!item.type)return;
+   if(!liveDatabase[item.manufacturer])liveDatabase[item.manufacturer]=[];
+   liveDatabase[item.manufacturer].push({name:item.model,type:item.type});
+  });
+  database=liveDatabase;
+  if(input.value.trim())searchEquipment();
+ })
+ .catch(function(){/* Keep the embedded catalog as an offline fallback. */});
 
 const form=document.getElementById("searchForm");
 const input=document.getElementById("searchInput");

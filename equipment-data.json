@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "catalogType": "manufacturer-model-catalog",
+  "updatedAt": "2026-12-10",
+  "source": "equipment.html in this repository",
+  "serialNumberMapping": "not-available",
+  "records": [
+    {"manufacturer":"FISHER","model":"EZR","type":"정압기 본체"},
+    {"manufacturer":"FISHER","model":"1098-EGR","type":"정압기 본체"},
+    {"manufacturer":"FISHER","model":"627","type":"압력조정기"},
+    {"manufacturer":"FISHER","model":"299H","type":"압력조정기"},
+    {"manufacturer":"FISHER","model":"67C","type":"압력조정기"},
+    {"manufacturer":"FISHER","model":"161AY","type":"PILOT"},
+    {"manufacturer":"FISHER","model":"PRX","type":"PILOT 계열"},
+    {"manufacturer":"TARTARINI","model":"FL","type":"정압기 본체"},
+    {"manufacturer":"TARTARINI","model":"BFL","type":"정압기 본체"},
+    {"manufacturer":"TARTARINI","model":"CRONOS","type":"정압기 계열"},
+    {"manufacturer":"PIETRO FIORENTINI","model":"REFLUX 819","type":"정압기 본체"},
+    {"manufacturer":"PIETRO FIORENTINI","model":"REFLUX 851","type":"정압기 본체"},
+    {"manufacturer":"PIETRO FIORENTINI","model":"DIVAL 600","type":"정압기 본체"},
+    {"manufacturer":"PIETRO FIORENTINI","model":"APERFLUX 851","type":"정압기 본체"},
+    {"manufacturer":"RMG","model":"RMG 512","type":"정압기 본체"},
+    {"manufacturer":"RMG","model":"RMG 402","type":"정압기 계열"},
+    {"manufacturer":"FLEXFLO / GROVE","model":"FLEXFLO","type":"정압기 계열"}
+  ]
+}
